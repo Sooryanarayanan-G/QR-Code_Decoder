@@ -1,5 +1,6 @@
 /* what this decoder does
 - Find the version v from the side length N. If N != 17 + 4v, fail.
+- checks v is in [1,40]
 - 
 
 */
@@ -7,22 +8,132 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <utility>
+#include <unordered_map>
+#include <bitset>
+
+std::bitset<11> GENERATOR("10100110111");
+std::bitset<15> CONSTANT("101010000010010");
+
 
 class Decoder {
-    public:
-        void Decode(std::vector<std::vector<int>> qrcode) {
+    private:
+        int version;
+        std::vector<std::vector<int>> qrcode;
+        std::unordered_map<int, std::vector<int>> formatInfoTable;
 
+        std::vector<int> GetFormatInfoFirstCopy() {
+            std::vector<int> firstCopy;
+            for (int i = 0; i <= 5; i++) 
+                firstCopy.push_back(qrcode[i][8]);
+            firstCopy.push_back(qrcode[7][8]);
+            firstCopy.push_back(qrcode[8][8]);
+            firstCopy.push_back(qrcode[8][7]);
+            for (int i = 9; i <= 14; i++) 
+                firstCopy.push_back(qrcode[8][14-i]);
+            return firstCopy;
+        }
+
+        std::vector<int> GetFormatInfoSecondCopy() {
+            std::vector<int> secondCopy;
+            int N = qrcode.size();
+            for (int i = 0; i <= 5; i++) 
+                secondCopy.push_back(qrcode[8][N-1-i]);
+            secondCopy.push_back(qrcode[8][N-7]);
+            secondCopy.push_back(qrcode[8][N-8]);
+            secondCopy.push_back(qrcode[N-7][8]);
+            for (int i = 9; i <= 14; i++) 
+                secondCopy.push_back(qrcode[N-15+i][8]);
+            return secondCopy;
+        }
+
+        std::pair<std::vector<int>, std::vector<int>> GetFormatBits() {
+            std::vector<int> firstCopy = GetFormatInfoFirstCopy();
+            std::vector<int> secondCopy = GetFormatInfoSecondCopy();
+            return {firstCopy, secondCopy};
+        }
+
+        std::bitset<15> DivideGF(std::bitset<15> n) {
+            std::bitset<15> rem = n;
+            // int count = 0;
+            while (true) {
+                // count++;
+                // std::cout << "before "<< rem << "\n";
+                int firstOneN = -1;
+                for (int i = 14; i >= 0; i--) {
+                    if (rem.test(i) == 1) { 
+                        firstOneN = i;
+                        break;
+                    }
+                }
+                if (firstOneN < 10) return rem;
+                else {
+                    // std::cout << firstOneN << "\n";
+                    rem = rem ^ (std::bitset<15>)(GENERATOR.to_ullong() << (firstOneN-10));
+                    // std::cout << "after "<< rem << "\n";
+
+                }
+            }
+        }
+
+        std::vector<int> EncodeFormatInfo(int i) {
+            std::bitset<15> zeroAppendedBits(i << 10); 
+            std::bitset<15> checkBits = DivideGF(zeroAppendedBits);
+            zeroAppendedBits = zeroAppendedBits ^ checkBits ^ CONSTANT;
+
+            std::vector<int> res;
+            for (int i = 14; i >= 0; i--) {
+                res.push_back((int) zeroAppendedBits[i]);
+            }
+
+            return res;
+        }
+
+        void GenerateFormatInfoTable() {
+            for (int i = 0; i < 32; i++) {
+                formatInfoTable[i] = EncodeFormatInfo(i);
+            }
+        }
+
+    public:
+        Decoder(int version, std::vector<std::vector<int>> qrcode): version(version), qrcode(qrcode),  formatInfoTable{{}} {}
+
+        void Decode() {
+            GenerateFormatInfoTable();
+
+        }
+
+        void PrintFormatInfoTable() {
+            for (int i = 0; i < 32; i++) {
+                std::cout << i << ": ";
+                for (int j = 0; j < 15; j++) {
+                    std::cout << formatInfoTable[i][j];
+                }
+                std::cout << "\n";
+            }
         }
 };
 
+// For debugging only
+void printQr(std::vector<std::vector<int>> qrcode) {
+    for (int r = 0; r < qrcode.size(); r++) {
+        for (int c = 0; c < qrcode[0].size(); c++) {
+            std::cout << qrcode[r][c];
+        }
+        std::cout << "\n";
+    }
+}
+
+
 
 int main() {
+    // contains the qrcode in 1s and 0s as a matrix.
     std::vector<std::vector<int>> qrcode;
     std::string row1;
 
     std::cin >> row1;
 
-    // Check version
+    // Check version using the first row from input
     int N = row1.size();
     if ((N - 17) % 4 != 0) {
         std::cout << "N not matching any v: Fail\n";
@@ -30,7 +141,34 @@ int main() {
     } 
     
     int v = (N - 17) / 4;
+    if (v < 1 || v > 40) {
+        std::cout << "N not matching any v: Fail\n";
+        return 1;
+    }
     std::cout << "Version is " << v << "\n";
+
+    // Insert the first row to the matrix
+    std::vector<int> r(N);
+    for (int i = 0; i < N; i++) r[i] = row1[i] - '0';
+    qrcode.push_back(r);
+
+    // Read all other rows
+    for (int i = 1; i < N; i++) {
+        std::string row;
+        std::cin >> row;
+        std::vector<int> r(N);
+        for (int j = 0; j < N; j++) {
+            r[j] = row[j] - '0';
+        }
+        qrcode.push_back(r);
+    }
+
+    printQr(qrcode);
+
+    // Decoding 
+    Decoder decoder(v, qrcode);
+    decoder.Decode();
+    decoder.PrintFormatInfoTable();
 
     return 0;
 }
