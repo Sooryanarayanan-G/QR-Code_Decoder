@@ -11,6 +11,8 @@
 #include <utility>
 #include <unordered_map>
 #include <bitset>
+#include <algorithm>
+#include <climits>
 
 std::bitset<11> GENERATOR("10100110111");
 std::bitset<15> CONSTANT("101010000010010");
@@ -22,6 +24,7 @@ class Decoder {
         std::vector<std::vector<int>> qrcode;
         std::unordered_map<int, std::vector<int>> formatInfoTable;
 
+        // vector of the form [f0, f1, ... , f14]
         std::vector<int> GetFormatInfoFirstCopy() {
             std::vector<int> firstCopy;
             for (int i = 0; i <= 5; i++) 
@@ -34,6 +37,7 @@ class Decoder {
             return firstCopy;
         }
 
+        // vector of the form [f0, f1, ... , f14]
         std::vector<int> GetFormatInfoSecondCopy() {
             std::vector<int> secondCopy;
             int N = qrcode.size();
@@ -71,7 +75,6 @@ class Decoder {
                     // std::cout << firstOneN << "\n";
                     rem = rem ^ (std::bitset<15>)(GENERATOR.to_ullong() << (firstOneN-10));
                     // std::cout << "after "<< rem << "\n";
-
                 }
             }
         }
@@ -82,7 +85,7 @@ class Decoder {
             zeroAppendedBits = zeroAppendedBits ^ checkBits ^ CONSTANT;
 
             std::vector<int> res;
-            for (int i = 14; i >= 0; i--) {
+            for (int i = 0; i < 15; i++) {
                 res.push_back((int) zeroAppendedBits[i]);
             }
 
@@ -95,11 +98,59 @@ class Decoder {
             }
         }
 
+        int GetHammingDist(std::vector<int> v1, std::vector<int> v2) {
+            int dist = 0;
+            if (v1.size() != v2.size()) {
+                std::cout << "Error\n";
+                return -1;
+            }
+            for (int i = 0; i < v1.size(); i++)
+                if (v1[i] != v2[i])
+                    dist++;
+            
+            return dist;
+        }
+
     public:
         Decoder(int version, std::vector<std::vector<int>> qrcode): version(version), qrcode(qrcode),  formatInfoTable{{}} {}
 
         void Decode() {
             GenerateFormatInfoTable();
+            std::pair<std::vector<int>, std::vector<int>> formatBitCopies;
+            formatBitCopies = GetFormatBits();
+
+            int minDistFirstCopy = INT_MAX, minDistSecondCopy = INT_MAX;
+            int valFirst, valSecond;
+            for (int i = 0; i < 32; i++) {
+                int tmp = GetHammingDist(formatBitCopies.first, formatInfoTable[i]);
+                if (minDistFirstCopy > tmp) {
+                    minDistFirstCopy = tmp;
+                    valFirst = i;
+                }
+                tmp = GetHammingDist(formatBitCopies.second, formatInfoTable[i]);
+                if (minDistSecondCopy > tmp) {
+                    minDistSecondCopy = tmp;
+                    valSecond = i;
+                }
+            }
+
+            // For debugging onlly
+            std::cout << "first copy : dist = " << minDistFirstCopy << "; index = " << valFirst << ";\n";
+            std::cout << "second copy: dist = " << minDistSecondCopy << "; index = " << valSecond << ";\n";
+
+            if (minDistFirstCopy > 3 && minDistSecondCopy > 3) {
+                std::cout << "Error: Read cannot be trusted\n";
+                return;
+            }
+
+            int formatInfo = (minDistFirstCopy > minDistSecondCopy) ? valSecond : valFirst;
+
+            int ecl = formatInfo >> 3;          // error correcting level
+            int mn = (formatInfo & 7);          // mask number
+
+            // for debugging only
+            std::cout << "Error level: " << ecl << "\n";
+            std::cout << "Mask Number: " << mn << "\n";
 
         }
 
@@ -163,12 +214,12 @@ int main() {
         qrcode.push_back(r);
     }
 
-    printQr(qrcode);
+    // printQr(qrcode);
 
     // Decoding 
     Decoder decoder(v, qrcode);
     decoder.Decode();
-    decoder.PrintFormatInfoTable();
+    // decoder.PrintFormatInfoTable();
 
     return 0;
 }
