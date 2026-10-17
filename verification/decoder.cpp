@@ -111,6 +111,32 @@ class Decoder {
             return dist;
         }
 
+        void ZigZagTraversal() {
+            
+        }
+
+        bool CheckMaskCondition(int r, int c, int m) {
+            switch (m)
+            {
+                case 0:
+                    return (r + c) % 2 == 0;
+                case 1:
+                    return r % 2 == 0;
+                case 2:
+                    return c % 3 == 0;
+                case 3:
+                    return (r + c) % 3 == 0;
+                case 4:
+                    return (r/2 + c/3) % 2 == 0;
+                case 5:
+                    return ((r * c) % 2) + ((r * c) % 3) == 0;
+                case 6:
+                    return (((r * c) % 2) + ((r * c) % 3)) % 2 == 0;
+                case 7:
+                    return (((r + c) % 2) + ((r * c) % 3)) % 2 == 0;
+            }
+        }
+
     public:
         Decoder(int version, std::vector<std::vector<int>> qrcode): version(version), qrcode(qrcode),  formatInfoTable{{}} {}
 
@@ -151,6 +177,8 @@ class Decoder {
             // for debugging only
             std::cout << "Error level: " << ecl << "\n";
             std::cout << "Mask Number: " << mn << "\n";
+
+
 
         }
 
