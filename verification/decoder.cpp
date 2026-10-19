@@ -182,6 +182,24 @@ class Decoder {
                 }
             }
 
+            // Mark timing patterns
+            for (int i = 8; i < N-8; i++) {
+                map[i][6] = true;
+                map[6][i] = true;
+            }
+
+            // Add dark module
+            map[N-8][8] = true;
+
+            // Mark area of format information
+            for (int i = 0; i <= 8; i++) {
+                map[8][i] = true;
+                map[i][8] = true;
+                if (N-8+i >= N) continue;
+                map[8][N-8+i] = true;
+                map[N-8+i][8] = true;
+            }
+
             this->map = map;
         }
 
