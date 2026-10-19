@@ -22,6 +22,7 @@ class Decoder {
     private:
         int version;
         std::vector<std::vector<int>> qrcode;
+        std::vector<std::vector<bool>> map;
         std::unordered_map<int, std::vector<int>> formatInfoTable;
 
         // vector of the form [f0, f1, ... , f14]
@@ -111,8 +112,48 @@ class Decoder {
             return dist;
         }
 
-        void ZigZagTraversal() {
+        void SetDataMaskMap() {
+            int N = 17 + 4 * version;
+            std::vector<std::vector<bool>> map(N, std::vector<bool>(N, false));
             
+            // Mark finder patterns with separator 8x8 on three corners
+            for (int i = 0; i < 8; i++) {
+                for (int j = 0; j < 8; j++) {
+                    map[i][j] = true;
+                    map[i+N-8][j] = true;
+                    map[i][j+N-8] = true;
+                }
+            }
+
+            this->map = map;
+        }
+
+        bool isDataModule(int r, int c) {
+            return map[r][c] == false;
+        }
+
+        void ZigZagTraversal() {
+            int N = 17 + 4 * version;
+            bool isDirectionUp = true;
+            std::vector<int> modules;
+            for (int i = N - 1; i >= 0; i = i - 2) {
+                if (i == 6) {
+                    i--;
+                    continue;
+                }
+                if (isDirectionUp) {
+                    for (int j = N - 1; j >= 0; j--) {
+                        if (isDataModule(i, j)) modules.push_back(qrcode[i][j]);
+                        if (isDataModule(i-1, j)) modules.push_back(qrcode[i-1][j]);
+                    }
+                } else {
+                    for (int j = 0; j < N; j++) {
+                        if (isDataModule(i, j)) modules.push_back(qrcode[i][j]);
+                        if (isDataModule(i-1, j)) modules.push_back(qrcode[i-1][j]);
+                    }
+                }
+                isDirectionUp = !isDirectionUp;
+            }
         }
 
         bool CheckMaskCondition(int r, int c, int m) {
@@ -142,6 +183,7 @@ class Decoder {
 
         void Decode() {
             GenerateFormatInfoTable();
+            SetDataMaskMap();
             std::pair<std::vector<int>, std::vector<int>> formatBitCopies;
             formatBitCopies = GetFormatBits();
 
@@ -178,7 +220,13 @@ class Decoder {
             std::cout << "Error level: " << ecl << "\n";
             std::cout << "Mask Number: " << mn << "\n";
 
-
+            int N = 17 + 4 * version;
+            for (int i = 0; i < N; i++) {
+                for (int j = 0; j < N; j++) {
+                    std::cout << map[i][j] << " ";
+                }
+                std::cout << "\n";
+            }
 
         }
 
@@ -197,7 +245,7 @@ class Decoder {
 void printQr(std::vector<std::vector<int>> qrcode) {
     for (int r = 0; r < qrcode.size(); r++) {
         for (int c = 0; c < qrcode[0].size(); c++) {
-            std::cout << qrcode[r][c];
+            std::cout << qrcode[r][c] << " ";
         }
         std::cout << "\n";
     }
