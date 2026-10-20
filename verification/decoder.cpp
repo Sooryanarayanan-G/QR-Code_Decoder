@@ -64,6 +64,7 @@ std::vector<std::vector<int>> alignmentPatternPositions = {
 class Decoder {
     private:
         int version;
+        int mask;
         std::vector<std::vector<int>> qrcode;
         std::vector<std::vector<bool>> map;
         std::unordered_map<int, std::vector<int>> formatInfoTable;
@@ -200,39 +201,21 @@ class Decoder {
                 map[N-8+i][8] = true;
             }
 
+            // version info
+            if (version >= 7) {
+                for (int i = N-11; i < N-8; i++) {
+                    for (int j = 0; j < 6; j++) {
+                        map[i][j] = true;
+                        map[j][i] = true;
+                    }
+                }
+            }
+
             this->map = map;
         }
 
-        bool isDataModule(int r, int c) {
-            return map[r][c] == false;
-        }
-
-        void ZigZagTraversal() {
-            int N = 17 + 4 * version;
-            bool isDirectionUp = true;
-            std::vector<int> modules;
-            for (int i = N - 1; i >= 0; i = i - 2) {
-                if (i == 6) {
-                    i--;
-                    continue;
-                }
-                if (isDirectionUp) {
-                    for (int j = N - 1; j >= 0; j--) {
-                        if (isDataModule(i, j)) modules.push_back(qrcode[i][j]);
-                        if (isDataModule(i-1, j)) modules.push_back(qrcode[i-1][j]);
-                    }
-                } else {
-                    for (int j = 0; j < N; j++) {
-                        if (isDataModule(i, j)) modules.push_back(qrcode[i][j]);
-                        if (isDataModule(i-1, j)) modules.push_back(qrcode[i-1][j]);
-                    }
-                }
-                isDirectionUp = !isDirectionUp;
-            }
-        }
-
-        bool CheckMaskCondition(int r, int c, int m) {
-            switch (m)
+        bool CheckMaskCondition(int r, int c) {
+            switch (mask)
             {
                 case 0:
                     return (r + c) % 2 == 0;
@@ -251,6 +234,47 @@ class Decoder {
                 case 7:
                     return (((r + c) % 2) + ((r * c) % 3)) % 2 == 0;
             }
+            return true;
+        }
+
+        bool isDataModule(int r, int c) {
+            return map[r][c] == false;
+        }
+
+        std::vector<int> ZigZagTraversal() {
+            int N = 17 + 4 * version;
+            bool isDirectionUp = true;
+            std::vector<int> modules;
+            for (int i = N - 1; i >= 0; i = i - 2) {
+                if (i == 6) {
+                    continue;
+                }
+                if (isDirectionUp) {
+                    for (int j = N - 1; j >= 0; j--) {
+                        if (isDataModule(i, j)) {
+                            if (CheckMaskCondition(i, j)) modules.push_back(qrcode[i][j]^1);
+                            else modules.push_back(qrcode[i][j]);
+                        }
+                        if (isDataModule(i-1, j)) {
+                            if (CheckMaskCondition(i-1, j)) modules.push_back(qrcode[i-1][j]^1);
+                            else modules.push_back(qrcode[i-1][j]);
+                        }
+                    }
+                } else {
+                    for (int j = 0; j < N; j++) {
+                        if (isDataModule(i, j)) {
+                            if (CheckMaskCondition(i, j)) modules.push_back(qrcode[i][j]^1);
+                            else modules.push_back(qrcode[i][j]);
+                        }
+                        if (isDataModule(i-1, j)) {
+                            if (CheckMaskCondition(i-1, j)) modules.push_back(qrcode[i-1][j]^1);
+                            else modules.push_back(qrcode[i-1][j]);
+                        }
+                    }
+                }
+                isDirectionUp = !isDirectionUp;
+            }
+            return modules;
         }
 
     public:
@@ -291,6 +315,10 @@ class Decoder {
             int ecl = formatInfo >> 3;          // error correcting level
             int mn = (formatInfo & 7);          // mask number
 
+            mask = mn;
+
+            std::vector<int> dataModules = ZigZagTraversal();
+
             // for debugging only
             std::cout << "Error level: " << ecl << "\n";
             std::cout << "Mask Number: " << mn << "\n";
@@ -302,6 +330,9 @@ class Decoder {
                 }
                 std::cout << "\n";
             }
+
+            for (int i = 0; i < dataModules.size(); i++) 
+                std::cout << dataModules[i];
 
         }
 
