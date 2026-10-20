@@ -35,8 +35,8 @@ matrix = [[1 if i else 0 for i in j] for j in matrix]
 # QR image for testing
 image = qr.make_image()
 
-filename = data + "_" + "v" + "_" + e +".txt"
-filenameImg = data + "_" + "v" + "_" + e + ".png"
+filename = data + "_" + "v" + str(v) + "_" + e +".txt"
+filenameImg = data + "_" + "v" + str(v) + "_" + e + ".png"
 
 image.save(filenameImg)
 

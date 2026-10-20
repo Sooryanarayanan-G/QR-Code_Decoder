@@ -247,28 +247,28 @@ class Decoder {
             std::vector<int> modules;
             for (int i = N - 1; i >= 0; i = i - 2) {
                 if (i == 6) {
-                    continue;
+                    i--;
                 }
                 if (isDirectionUp) {
                     for (int j = N - 1; j >= 0; j--) {
-                        if (isDataModule(i, j)) {
-                            if (CheckMaskCondition(i, j)) modules.push_back(qrcode[i][j]^1);
-                            else modules.push_back(qrcode[i][j]);
+                        if (isDataModule(j, i)) {
+                            if (CheckMaskCondition(j, i)) modules.push_back(qrcode[j][i]^1);
+                            else modules.push_back(qrcode[j][i]);
                         }
-                        if (isDataModule(i-1, j)) {
-                            if (CheckMaskCondition(i-1, j)) modules.push_back(qrcode[i-1][j]^1);
-                            else modules.push_back(qrcode[i-1][j]);
+                        if (isDataModule(j, i-1)) {
+                            if (CheckMaskCondition(j, i-1)) modules.push_back(qrcode[j][i-1]^1);
+                            else modules.push_back(qrcode[j][i-1]);
                         }
                     }
                 } else {
                     for (int j = 0; j < N; j++) {
-                        if (isDataModule(i, j)) {
-                            if (CheckMaskCondition(i, j)) modules.push_back(qrcode[i][j]^1);
-                            else modules.push_back(qrcode[i][j]);
+                        if (isDataModule(j, i)) {
+                            if (CheckMaskCondition(j, i)) modules.push_back(qrcode[j][i]^1);
+                            else modules.push_back(qrcode[j][i]);
                         }
-                        if (isDataModule(i-1, j)) {
-                            if (CheckMaskCondition(i-1, j)) modules.push_back(qrcode[i-1][j]^1);
-                            else modules.push_back(qrcode[i-1][j]);
+                        if (isDataModule(j, i-1)) {
+                            if (CheckMaskCondition(j, i-1)) modules.push_back(qrcode[j][i-1]^1);
+                            else modules.push_back(qrcode[j][i-1]);
                         }
                     }
                 }
@@ -278,7 +278,7 @@ class Decoder {
         }
 
     public:
-        Decoder(int version, std::vector<std::vector<int>> qrcode): version(version), qrcode(qrcode),  formatInfoTable{{}} {}
+        Decoder(int version, std::vector<std::vector<int>> qrcode): version(version), qrcode(qrcode) {}
 
         void Decode() {
             GenerateFormatInfoTable();
@@ -330,6 +330,8 @@ class Decoder {
                 }
                 std::cout << "\n";
             }
+            
+            std::cout << "Data len: " << dataModules.size() << "\n";
 
             for (int i = 0; i < dataModules.size(); i++) 
                 std::cout << dataModules[i];
