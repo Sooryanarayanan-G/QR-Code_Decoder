@@ -20,6 +20,7 @@ class Decoder {
     private:
         int version;
         int mask;
+        int errorCorrectionLvl;
         std::vector<std::vector<int>> qrcode;
         std::vector<std::vector<bool>> map;
         std::unordered_map<int, std::vector<int>> formatInfoTable;
@@ -232,6 +233,37 @@ class Decoder {
             return modules;
         }
 
+        void DeInterleave(std::vector<uint8_t> rawBytes) {
+            std::vector<int> deInterleavedData;
+            int nBytesDataTotal = errorCorrectionInfoTable[version][errorCorrectionLvl][0];
+            int nBytesErrorPerBlk = errorCorrectionInfoTable[version][errorCorrectionLvl][1];
+            int nBlkGrp1 = errorCorrectionInfoTable[version][errorCorrectionLvl][2];
+            int nBytesDataGrp1 = errorCorrectionInfoTable[version][errorCorrectionLvl][3];
+            int nBlkGrp2 = errorCorrectionInfoTable[version][errorCorrectionLvl][4];
+            int nBytesDataGrp2 = errorCorrectionInfoTable[version][errorCorrectionLvl][5];
+            
+            int nBytes = rawBytes.size();
+            if (nBytes != nBytesDataTotal + nBytesErrorPerBlk * (nBlkGrp1 + nBlkGrp2)) {
+                std::cout << "Extracted no of bytes NOT matching format\n";
+                return;
+            }
+            std::cout << "Extracted no of bytes matching format, starting de-interleaving\n";
+
+            int nGrps = (nBlkGrp2 == 0) ? 1: 2;
+            std::vector<std::vector<std::vector<uint8_t>>> GrpBlockByteArrangement(nGrps);
+            
+            GrpBlockByteArrangement[0] = std::vector<std::vector<uint8_t>> (nBlkGrp1, std::vector<uint8_t> (nBytesDataGrp1 + nBytesErrorPerBlk));
+
+            GrpBlockByteArrangement[1] = std::vector<std::vector<uint8_t>> (nBlkGrp2, std::vector<uint8_t> (nBytesDataGrp2 + nBytesErrorPerBlk));
+
+            int grpCounter = 0, blkCounter = 0, byteCounter = 0;
+            for (int i = 0; i < nBytes; i++) {
+                for (int j = 0; j < nGrps; j++) {
+                    
+                }
+            }
+        }
+        
     public:
         Decoder(int version, std::vector<std::vector<int>> qrcode): version(version), qrcode(qrcode) {}
 
@@ -270,12 +302,13 @@ class Decoder {
             int ecl = formatInfo >> 3;          // error correcting level
             int mn = (formatInfo & 7);          // mask number
 
+            errorCorrectionLvl = ecl;
             mask = mn;
 
             std::vector<int> dataModules = ZigZagTraversal();
 
             std::vector<uint8_t> dataBytes;
-            for (int i = 0; i + 8 < dataModules.size(); i=i+8) {
+            for (int i = 0; i + 8 <= dataModules.size(); i=i+8) {
                 uint8_t byte = 0;
                 // if (i + 8 > dataModules.size()) break;
                 for (int j = i; j < i+8; j++) {
@@ -283,6 +316,8 @@ class Decoder {
                 }
                 dataBytes.push_back(byte);
             }
+
+            DeInterleave(dataBytes);
 
             // for debugging only
             std::cout << "Error level: " << ecl << "\n";
@@ -304,7 +339,7 @@ class Decoder {
             std::cout << "\nNo of bytes: " << dataBytes.size() << "\n";
             for (int i = 0; i < dataBytes.size(); i++) 
                 std::cout << static_cast<int>(dataBytes[i]) << " ";
-
+            std::cout << "\n";
 
 
         }
