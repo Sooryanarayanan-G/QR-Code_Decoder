@@ -14,7 +14,10 @@
 #include <algorithm>
 #include <climits>
 #include <cstdint>
+#include <algorithm>
 #include "decoder.h"
+
+typedef std::vector<std::vector<std::vector<uint8_t>>> datacodeword;
 
 class Decoder {
     private:
@@ -233,7 +236,7 @@ class Decoder {
             return modules;
         }
 
-        void DeInterleave(std::vector<uint8_t> rawBytes) {
+        datacodeword DeInterleave(std::vector<uint8_t> rawBytes) {
             std::vector<int> deInterleavedData;
             int nBytesDataTotal = errorCorrectionInfoTable[version][errorCorrectionLvl][0];
             int nBytesErrorPerBlk = errorCorrectionInfoTable[version][errorCorrectionLvl][1];
@@ -245,7 +248,7 @@ class Decoder {
             int nBytes = rawBytes.size();
             if (nBytes != nBytesDataTotal + nBytesErrorPerBlk * (nBlkGrp1 + nBlkGrp2)) {
                 std::cout << "Extracted no of bytes NOT matching format\n";
-                return;
+                return (datacodeword){};
             }
             std::cout << "Extracted no of bytes matching format, starting de-interleaving\n";
 
@@ -256,12 +259,44 @@ class Decoder {
 
             GrpBlockByteArrangement[1] = std::vector<std::vector<uint8_t>> (nBlkGrp2, std::vector<uint8_t> (nBytesDataGrp2 + nBytesErrorPerBlk));
 
-            int grpCounter = 0, blkCounter = 0, byteCounter = 0;
-            for (int i = 0; i < nBytes; i++) {
-                for (int j = 0; j < nGrps; j++) {
-                    
+            int rawIndex = 0;
+            int blkLen1 = nBytesDataGrp1 / nBlkGrp1;
+            int blkLen2 = (nBlkGrp2 == 0) ? 0 : nBytesDataGrp2 / nBlkGrp2;
+            int maxLen = std::max(blkLen1, blkLen2);
+            // Data bytes
+            for (int i = 0; i < maxLen; i++) {
+                if (i < blkLen1) {
+                    for (int j = 0; j < nBlkGrp1; j++) {
+                        GrpBlockByteArrangement[0][j][i] = rawBytes[rawIndex];
+                        rawIndex++;
+                    }
+                }
+                if (i < blkLen2) {
+                    for (int j = 0; j < nBlkGrp2; j++) {
+                        GrpBlockByteArrangement[1][j][i] = rawBytes[rawIndex];
+                        rawIndex++;
+                    }
                 }
             }
+            // Error bytes
+            for (int i = 0; i < nBytesErrorPerBlk; i++) {
+                for (int j = 0; j < nBlkGrp1; j++) {
+                    GrpBlockByteArrangement[0][j][blkLen1 + i] = rawBytes[rawIndex];
+                    rawIndex++;
+                }
+                for (int j = 0; j < nBlkGrp2; j++) {
+                    GrpBlockByteArrangement[1][j][blkLen2 + i] = rawBytes[rawIndex];
+                    rawIndex++;
+                }
+            }
+
+            if (rawBytes.size() == rawIndex) {
+                return GrpBlockByteArrangement;
+            } else {
+                std::cout << "Error in deinterleaving\n";
+                return (datacodeword) {};
+            }
+
         }
         
     public:
@@ -288,25 +323,22 @@ class Decoder {
                 }
             }
 
-            // For debugging onlly
-            std::cout << "first copy : dist = " << minDistFirstCopy << "; index = " << valFirst << ";\n";
-            std::cout << "second copy: dist = " << minDistSecondCopy << "; index = " << valSecond << ";\n";
-
+            
             if (minDistFirstCopy > 3 && minDistSecondCopy > 3) {
                 std::cout << "Error: Read cannot be trusted\n";
                 return;
             }
-
+            
             int formatInfo = (minDistFirstCopy > minDistSecondCopy) ? valSecond : valFirst;
-
+            
             int ecl = formatInfo >> 3;          // error correcting level
             int mn = (formatInfo & 7);          // mask number
-
+            
             errorCorrectionLvl = ecl;
             mask = mn;
-
+            
             std::vector<int> dataModules = ZigZagTraversal();
-
+            
             std::vector<uint8_t> dataBytes;
             for (int i = 0; i + 8 <= dataModules.size(); i=i+8) {
                 uint8_t byte = 0;
@@ -316,13 +348,17 @@ class Decoder {
                 }
                 dataBytes.push_back(byte);
             }
-
-            DeInterleave(dataBytes);
-
+            
+            datacodeword dataCodeWord = DeInterleave(dataBytes);
+            
             // for debugging only
+            // For debugging onlly
+            std::cout << "first copy : dist = " << minDistFirstCopy << "; index = " << valFirst << ";\n";
+            std::cout << "second copy: dist = " << minDistSecondCopy << "; index = " << valSecond << ";\n";
+
             std::cout << "Error level: " << ecl << "\n";
             std::cout << "Mask Number: " << mn << "\n";
-
+            
             int N = 17 + 4 * version;
             for (int i = 0; i < N; i++) {
                 for (int j = 0; j < N; j++) {
