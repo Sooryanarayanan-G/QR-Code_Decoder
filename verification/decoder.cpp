@@ -297,6 +297,20 @@ class Decoder {
                 std::cout << "Error in deinterleaving\n";
                 return (datacodeword) {};
             }
+        }
+
+        bool CheckSyndrome(std::vector<uint8_t> blk) {
+
+        }
+
+        datacodeword ReedSolErrorCorrection(datacodeword dataCodeWord) {
+            for (auto& grp : dataCodeWord) {
+                for (auto& blk : grp) {
+                    int blkLen = blk.size();
+                    int nBytesError = errorCorrectionInfoTable[version][errorCorrectionLvl][1];
+                    if (CheckSyndrome(blk)) continue;
+                }
+            }
 
         }
         
