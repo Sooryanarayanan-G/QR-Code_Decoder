@@ -257,7 +257,8 @@ class Decoder {
             
             GrpBlockByteArrangement[0] = std::vector<std::vector<uint8_t>> (nBlkGrp1, std::vector<uint8_t> (nBytesDataGrp1 + nBytesErrorPerBlk));
 
-            GrpBlockByteArrangement[1] = std::vector<std::vector<uint8_t>> (nBlkGrp2, std::vector<uint8_t> (nBytesDataGrp2 + nBytesErrorPerBlk));
+            if (nGrps == 2)
+                GrpBlockByteArrangement[1] = std::vector<std::vector<uint8_t>> (nBlkGrp2, std::vector<uint8_t> (nBytesDataGrp2 + nBytesErrorPerBlk));
 
             int rawIndex = 0;
             int blkLen1 = nBytesDataGrp1 / nBlkGrp1;
