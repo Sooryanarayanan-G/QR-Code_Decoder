@@ -336,7 +336,107 @@ class Decoder {
         }
 
         std::vector<int> BerlekampMassey(std::vector<int>& syndromes) {
-            
+            int nSyndromes = syndromes.size();
+
+            // Initialization
+            std::vector<int> C(nSyndromes + 1, 0);
+            std::vector<int> B(nSyndromes + 1, 0);
+            C[0] = 1;
+            B[0] = 1;
+
+            int L = 0;
+            int m = 1;
+            int b = 1;
+
+            for (int n = 0; n < nSyndromes; n++) {
+                int d = syndromes[n];
+                for (int i = 1; i <= L; i++) {
+                    d ^= GaloisFieldMult(C[i], syndromes[n - i]);
+                }
+
+                if (d == 0) {
+                    m++;
+                    continue;
+                }
+
+                std::vector<int> T = C;
+                // q = d / b = d * inverse(b)
+                int inverseB = GaloisFieldExp(b, 254);
+                int q = GaloisFieldMult(d, inverseB);
+
+                for (int i = 0; i + m <= nSyndromes; i++) {
+                    C[i + m] ^= GaloisFieldMult(q, B[i]);
+                }
+
+                if (2 * L <= n) {
+                    L = n + 1 - L;
+                    B = T;
+                    b = d;
+                    m = 1;
+                } else {
+                    m++;
+                }
+            }
+
+            C.resize(L + 1);
+            return C;
+        }
+
+        std::vector<int> CheinSearch(std::vector<int> errorLocator, int blkLen) {
+            std::vector<int> errorPositions;
+            for (int pos = 0; pos < blkLen; pos++) {
+                int power = blkLen - 1 - pos;
+                int x = GaloisFieldExp(2, (255 - power % 255) % 255);
+                int value = 0;
+                for (int i = errorLocator.size() - 1; i >= 0; i--) {
+                    value = GaloisFieldMult(value, x) ^ errorLocator[i];
+                }
+                if (value == 0) {
+                    errorPositions.push_back(pos);
+                }
+            }
+            return errorPositions;
+        }
+
+        std::vector<int> Forney(const std::vector<int>& syndromes, const std::vector<int>& errorLocator, const std::vector<int>& errorPositions, int blkLen) {
+            int e = static_cast<int>(syndromes.size());
+            int L = static_cast<int>(errorLocator.size()) - 1;
+            if (static_cast<int>(errorPositions.size()) != L) {
+                throw std::runtime_error("Error position count mismatch");
+            }
+
+            std::vector<int> omega(e, 0);
+            for (int k = 0; k < e; k++) {
+                for (int i = 0; i <= L && i <= k; i++) {
+                    omega[k] ^= GaloisFieldMult(
+                        errorLocator[i],
+                        syndromes[k - i]
+                    );
+                }
+            }
+
+            std::vector<int> errorMagnitudes;
+            for (int pos : errorPositions) {
+                if (pos < 0 || pos >= blkLen) throw std::runtime_error("Invalid error position");
+
+                int power = blkLen - 1 - pos;
+                int X = GaloisFieldExp(2, power % 255);
+                int x = GaloisFieldExp(2, (255 - power % 255) % 255);
+                int omegaValue = 0;
+                for (int i = e - 1; i >= 0; i--) omegaValue = GaloisFieldMult(omegaValue, x) ^ omega[i];
+                int derivativeValue = 0;
+                for (int i = L; i >= 1; i--) {
+                    derivativeValue = GaloisFieldMult(derivativeValue, x);
+                    if (i % 2 == 1) derivativeValue ^= errorLocator[i];
+                }
+                if (derivativeValue == 0) throw std::runtime_error("Zero locator derivative; decoding failed");
+
+                int inverseDerivative = GaloisFieldExp(derivativeValue, 254);
+                int magnitude = GaloisFieldMult(X, GaloisFieldMult(omegaValue, inverseDerivative));
+                errorMagnitudes.push_back(magnitude);
+            }
+
+            return errorMagnitudes;
         }
 
         datacodeword ReedSolErrorCorrection(datacodeword dataCodeWord) {
@@ -357,10 +457,39 @@ class Decoder {
                     if (isCleanBlk == true) continue;
 
                     // Find the error locations using the syndromes
-                    std::vector<int> errorLocations = BerlekampMassey(syndromes);
+                    std::vector<int> errorLocator = BerlekampMassey(syndromes);
+                    std::vector<int> errorPositions = CheinSearch(errorLocator, blkLen);
+                    if (errorLocator.size() - 1 != errorPositions.size()) {
+                        std::cout << "Decoding Failure\n";
+                        continue;
+                    }
+
+                    // Find error magnitudes
+                    std::vector<int> errorMagnitudes = Forney(syndromes, errorLocator, errorPositions, blkLen);
+
+                    // Correct bytes with errors
+                    for (size_t i = 0; i < errorPositions.size(); i++) {
+                        int pos = errorPositions[i];
+                        int magnitude = errorMagnitudes[i];
+                        blk[pos] ^= static_cast<uint8_t>(magnitude);
+                    }
+
+                    // Verification
+                    std::vector<int> correctedSyndromes = CalculateSyndrome(blk, nBytesError);
+                    bool hasDecodingFailed = false;
+
+                    for (int syndrome : correctedSyndromes) {
+                        if (syndrome != 0) {
+                            hasDecodingFailed = true;
+                            break;
+                        }
+                    }
+                    if (hasDecodingFailed) {
+                        std::cerr << "Decoding failure: nonzero syndromes after correction\n";
+                    }
                 }
             }
-
+            return dataCodeWord;
         }
         
     public:
@@ -414,6 +543,7 @@ class Decoder {
             }
             
             datacodeword dataCodeWord = DeInterleave(dataBytes);
+            datacodeword correctedDataCodeWord = ReedSolErrorCorrection(dataCodeWord);
             
             // for debugging only
             // For debugging onlly
