@@ -16,6 +16,7 @@
 #include <cstdint>
 #include <algorithm>
 #include <cmath>
+#include <stdexcept>
 #include "decoder.h"
 
 typedef std::vector<std::vector<std::vector<uint8_t>>> datacodeword;
@@ -262,8 +263,8 @@ class Decoder {
                 GrpBlockByteArrangement[1] = std::vector<std::vector<uint8_t>> (nBlkGrp2, std::vector<uint8_t> (nBytesDataGrp2 + nBytesErrorPerBlk));
 
             int rawIndex = 0;
-            int blkLen1 = nBytesDataGrp1 / nBlkGrp1;
-            int blkLen2 = (nBlkGrp2 == 0) ? 0 : nBytesDataGrp2 / nBlkGrp2;
+            int blkLen1 = nBytesDataGrp1;
+            int blkLen2 = (nBlkGrp2 == 0) ? 0 : nBytesDataGrp2;
             int maxLen = std::max(blkLen1, blkLen2);
             // Data bytes
             for (int i = 0; i < maxLen; i++) {
@@ -335,24 +336,26 @@ class Decoder {
             return syndromes;
         }
 
-        std::vector<int> BerlekampMassey(std::vector<int>& syndromes) {
-            int nSyndromes = syndromes.size();
+        std::vector<int> BerlekampMassey(const std::vector<int>& syndromes) {
+            int nSyndromes = static_cast<int>(syndromes.size());
 
-            // Initialization
-            std::vector<int> C(nSyndromes + 1, 0);
-            std::vector<int> B(nSyndromes + 1, 0);
+            int first = 0;
+            while (first < nSyndromes && syndromes[first] == 0) first++;
+
+            if (first == nSyndromes) return {1};
+
+            int nRemaining = nSyndromes - first;
+            std::vector<int> C(nRemaining + 1, 0);
+            std::vector<int> B(nRemaining + 1, 0);
+
             C[0] = 1;
             B[0] = 1;
-
             int L = 0;
             int m = 1;
-            int b = 1;
-
-            for (int n = 0; n < nSyndromes; n++) {
-                int d = syndromes[n];
-                for (int i = 1; i <= L; i++) {
-                    d ^= GaloisFieldMult(C[i], syndromes[n - i]);
-                }
+            int b = syndromes[first];
+            for (int n = 1; n < nRemaining; n++) {
+                int d = syndromes[first + n];
+                for (int i = 1; i <= L; i++) d ^= GaloisFieldMult(C[i], syndromes[first + n - i]);
 
                 if (d == 0) {
                     m++;
@@ -360,22 +363,17 @@ class Decoder {
                 }
 
                 std::vector<int> T = C;
-                // q = d / b = d * inverse(b)
                 int inverseB = GaloisFieldExp(b, 254);
                 int q = GaloisFieldMult(d, inverseB);
 
-                for (int i = 0; i + m <= nSyndromes; i++) {
-                    C[i + m] ^= GaloisFieldMult(q, B[i]);
-                }
+                for (int i = 0; i + m <= nRemaining; i++) C[i + m] ^= GaloisFieldMult(q, B[i]);
 
-                if (2 * L <= n) {
-                    L = n + 1 - L;
+                if (2 * L <= n - 1) {
+                    L = n - L;
                     B = T;
                     b = d;
                     m = 1;
-                } else {
-                    m++;
-                }
+                } else m++;
             }
 
             C.resize(L + 1);
@@ -449,7 +447,7 @@ class Decoder {
                     std::vector<int> syndromes = CalculateSyndrome(blk, nBytesError);
                     bool isCleanBlk = true;
                     for (int i = 0; i < syndromes.size(); i++) {
-                        if (syndromes[i] == 1) {
+                        if (syndromes[i] != 0) {
                             isCleanBlk = false;
                             break;
                         } 
@@ -465,7 +463,15 @@ class Decoder {
                     }
 
                     // Find error magnitudes
-                    std::vector<int> errorMagnitudes = Forney(syndromes, errorLocator, errorPositions, blkLen);
+                    std::vector<uint8_t> originalBlock = blk;
+                    std::vector<int> errorMagnitudes;
+
+                    try {
+                        errorMagnitudes = Forney(syndromes, errorLocator, errorPositions, blkLen);
+                    } catch (const std::runtime_error& e) {
+                        std::cerr << "Decoding failure: " << e.what() << "\n";
+                        continue;
+                    }
 
                     // Correct bytes with errors
                     for (size_t i = 0; i < errorPositions.size(); i++) {
@@ -485,6 +491,7 @@ class Decoder {
                         }
                     }
                     if (hasDecodingFailed) {
+                        blk = originalBlock;    
                         std::cerr << "Decoding failure: nonzero syndromes after correction\n";
                     }
                 }
@@ -527,7 +534,8 @@ class Decoder {
             int ecl = formatInfo >> 3;          // error correcting level
             int mn = (formatInfo & 7);          // mask number
             
-            errorCorrectionLvl = ecl;
+            const int eclMap[] = {1, 0, 3, 2};
+            errorCorrectionLvl = eclMap[ecl];
             mask = mn;
             
             std::vector<int> dataModules = ZigZagTraversal();
