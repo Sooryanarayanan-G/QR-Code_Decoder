@@ -3,6 +3,7 @@
 
 std::bitset<11> GENERATOR("10100110111");
 std::bitset<15> CONSTANT("101010000010010");
+int ALPHA = 2;
 
 std::vector<std::vector<int>> alignmentPatternPositions = {
     {-1},                         

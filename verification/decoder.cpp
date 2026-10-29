@@ -15,6 +15,7 @@
 #include <climits>
 #include <cstdint>
 #include <algorithm>
+#include <cmath>
 #include "decoder.h"
 
 typedef std::vector<std::vector<std::vector<uint8_t>>> datacodeword;
@@ -299,8 +300,43 @@ class Decoder {
             }
         }
 
-        bool CheckSyndrome(std::vector<uint8_t> blk) {
+        int GaloisFieldMult(int a, int b) {
+            int result = 0;
+            while (b != 0) {
+                if ((b & 1) != 0) result = result ^ a;
+                bool highBit = (a & 0x80) != 0;
+                a = (a << 1) & 0xFF;
+                if (highBit) a = a ^ 0x1D;
+                b = b >> 1;
+            }
+            return result;
+        }
 
+        int GaloisFieldExp(int b, int e) {
+            int result = 1;
+            for (int i = 0; i < e; i++) {
+                result = GaloisFieldMult(result, b);
+            }
+            return result;
+        }
+
+        std::vector<int> CalculateSyndrome(std::vector<uint8_t> blk, int nBytesError) {
+            std::vector<int> syndromes;
+
+            for (int i = 0; i < nBytesError; i++) {
+                int z = GaloisFieldExp(ALPHA, i);
+                int value = 0;
+                for (auto& byte : blk) {
+                    value = GaloisFieldMult(value, z) ^ byte;
+                }
+                syndromes.push_back(value);
+            }
+
+            return syndromes;
+        }
+
+        std::vector<int> BerlekampMassey(std::vector<int>& syndromes) {
+            
         }
 
         datacodeword ReedSolErrorCorrection(datacodeword dataCodeWord) {
@@ -308,7 +344,20 @@ class Decoder {
                 for (auto& blk : grp) {
                     int blkLen = blk.size();
                     int nBytesError = errorCorrectionInfoTable[version][errorCorrectionLvl][1];
-                    if (CheckSyndrome(blk)) continue;
+
+                    // Calculate and check syndromes
+                    std::vector<int> syndromes = CalculateSyndrome(blk, nBytesError);
+                    bool isCleanBlk = true;
+                    for (int i = 0; i < syndromes.size(); i++) {
+                        if (syndromes[i] == 1) {
+                            isCleanBlk = false;
+                            break;
+                        } 
+                    }
+                    if (isCleanBlk == true) continue;
+
+                    // Find the error locations using the syndromes
+                    std::vector<int> errorLocations = BerlekampMassey(syndromes);
                 }
             }
 
