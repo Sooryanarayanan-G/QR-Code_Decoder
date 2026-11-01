@@ -1,7 +1,7 @@
 #!/bin/bash
 
 data=("CADforVLSI" "CS6230" "This-is-a-QR-decoder-assignment" "One-more-random-string")
-error_percent=(0 10 20 30 40 50 60)
+error_percent=(0 0.5 1 1.5 2 2.5 3)
 ecl_levels=(L M Q H)
 
 python_script="./GenerateQR.py"

@@ -23,7 +23,7 @@ if (len(sys.argv) != 6):
 v = int(sys.argv[1])
 e = (sys.argv[2]).lower()
 data = sys.argv[3]
-ep = int(sys.argv[4])
+ep = float(sys.argv[4])
 outputDir = sys.argv[5]
 
 txtOutput = os.path.join(outputDir, "txts")
