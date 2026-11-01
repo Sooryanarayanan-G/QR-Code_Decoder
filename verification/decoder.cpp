@@ -498,6 +498,65 @@ class Decoder {
             }
             return dataCodeWord;
         }
+
+        int GetCountWidth(int mode) {
+            
+        }
+
+        int ReadBits(const std::vector<int>& bits, size_t& position, int count) {
+
+        }
+
+        std::string DecodeNumeric(const std::vector<int>& bits, size_t& position, int count) {
+
+        }
+        std::string DecodeAlphanumeric(const std::vector<int>& bits, size_t& position, int count) {
+
+        }
+        std::string DecodeByte(const std::vector<int>& bits, size_t& position, int count) {
+
+        }
+
+        std::string ParsePayload(const datacodeword& dataCodeWord) {
+            std::vector<int> bits;
+            int nBytesDataGrp1 = errorCorrectionInfoTable[version][errorCorrectionLvl][3];
+            int nBytesDataGrp2 = errorCorrectionInfoTable[version][errorCorrectionLvl][5];
+
+            for (const auto& block : dataCodeWord[0]) {
+                if (block.size() < nBytesDataGrp1) throw std::runtime_error("Invalid Group 1 block");
+                for (int i = 0; i < nBytesDataGrp1; i++) {
+                    for (int j = 7; j >= 0; j--) {
+                        bits.push_back((block[i] >> j) & 1);
+                    }
+                }
+            }
+
+            if (dataCodeWord.size() > 1) {
+                for (const auto& block : dataCodeWord[1]) {
+                    if (block.size() < nBytesDataGrp2) throw std::runtime_error("Invalid Group 2 block");
+                    for (int i = 0; i < nBytesDataGrp2; i++) {
+                        for (int j = 7; j >= 0; j--) {
+                            bits.push_back((block[i] >> j) & 1);
+                        }
+                    }
+                }
+            }
+
+            size_t position = 0;
+            std::string message;
+            while (bits.size() - position >= 4) {
+                int mode = ReadBits(bits, position, 4);
+                if (mode == 0) break;
+                int countWidth = GetCountWidth(mode, version);
+                int count = ReadBits(bits, position, countWidth);
+                if (mode == 1) message += DecodeNumeric(bits, position, count);
+                else if (mode == 2) message += DecodeAlphanumeric(bits, position, count);
+                else if (mode == 4) message += DecodeByte(bits, position, count);
+                else throw std::runtime_error("Unsupported QR segment mode");
+            }
+
+            return message;
+        }
         
     public:
         Decoder(int version, std::vector<std::vector<int>> qrcode): version(version), qrcode(qrcode) {}
@@ -552,6 +611,9 @@ class Decoder {
             
             datacodeword dataCodeWord = DeInterleave(dataBytes);
             datacodeword correctedDataCodeWord = ReedSolErrorCorrection(dataCodeWord);
+            std::string data = ParsePayload(correctedDataCodeWord);
+
+            std::cout << "The data is: " << data << "\n";
             
             // for debugging only
             // For debugging onlly
@@ -579,6 +641,7 @@ class Decoder {
                 std::cout << static_cast<int>(dataBytes[i]) << " ";
             std::cout << "\n";
 
+            // std::cou`
 
         }
 
