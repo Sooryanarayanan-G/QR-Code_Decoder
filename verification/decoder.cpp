@@ -250,6 +250,8 @@
                 int nBytes = rawBytes.size();
                 if (nBytes != nBytesDataTotal + nBytesErrorPerBlk * (nBlkGrp1 + nBlkGrp2)) {
                     std::cout << "Extracted no of bytes NOT matching format\n";
+                    throw std::runtime_error("Decoding failure in Deinterleave: code 1");
+
                     return (datacodeword){};
                 }
                 // std::cout << "Extracted no of bytes matching format, starting de-interleaving\n";
@@ -336,46 +338,33 @@
                 return syndromes;
             }
 
-            std::vector<int> BerlekampMassey(const std::vector<int>& syndromes) {
-                int nSyndromes = static_cast<int>(syndromes.size());
+            std::vector<int> BerlekampMassey(const std::vector<int>& S) {
+                int n = S.size();
+                std::vector<int> C(n + 1, 0), B(n + 1, 0);
+                C[0] = 1; B[0] = 1;
+                int L = 0, m = 1, b = 1;
 
-                int first = 0;
-                while (first < nSyndromes && syndromes[first] == 0) first++;
+                for (int k = 0; k < n; k++) {
+                    int d = S[k];
+                    for (int i = 1; i <= L; i++)
+                        d ^= GaloisFieldMult(C[i], S[k - i]);
 
-                if (first == nSyndromes) return {1};
-
-                int nRemaining = nSyndromes - first;
-                std::vector<int> C(nRemaining + 1, 0);
-                std::vector<int> B(nRemaining + 1, 0);
-
-                C[0] = 1;
-                B[0] = 1;
-                int L = 0;
-                int m = 1;
-                int b = syndromes[first];
-                for (int n = 1; n < nRemaining; n++) {
-                    int d = syndromes[first + n];
-                    for (int i = 1; i <= L; i++) d ^= GaloisFieldMult(C[i], syndromes[first + n - i]);
-
-                    if (d == 0) {
-                        m++;
-                        continue;
-                    }
+                    if (d == 0) { m++; continue; }
 
                     std::vector<int> T = C;
-                    int inverseB = GaloisFieldExp(b, 254);
-                    int q = GaloisFieldMult(d, inverseB);
+                    int coef = GaloisFieldMult(d, GaloisFieldExp(b, 254));
+                    for (int i = 0; i + m <= n; i++)
+                        C[i + m] ^= GaloisFieldMult(coef, B[i]);
 
-                    for (int i = 0; i + m <= nRemaining; i++) C[i + m] ^= GaloisFieldMult(q, B[i]);
-
-                    if (2 * L <= n - 1) {
-                        L = n - L;
+                    if (2 * L <= k) {
+                        L = k + 1 - L;
                         B = T;
                         b = d;
                         m = 1;
-                    } else m++;
+                    } else {
+                        m++;
+                    }
                 }
-
                 C.resize(L + 1);
                 return C;
             }
@@ -459,6 +448,7 @@
                         std::vector<int> errorPositions = CheinSearch(errorLocator, blkLen);
                         if (errorLocator.size() - 1 != errorPositions.size()) {
                             std::cout << "Decoding Failure\n";
+                            throw std::runtime_error("Decoding failure in ReedSol: code 1");
                             continue;
                         }
 
@@ -470,6 +460,7 @@
                             errorMagnitudes = Forney(syndromes, errorLocator, errorPositions, blkLen);
                         } catch (const std::runtime_error& e) {
                             std::cerr << "Decoding failure: " << e.what() << "\n";
+                            throw std::runtime_error("Decoding failure in ReedSol: code 2");
                             continue;
                         }
 
@@ -493,6 +484,7 @@
                         if (hasDecodingFailed) {
                             blk = originalBlock;    
                             std::cerr << "Decoding failure: nonzero syndromes after correction\n";
+                            throw std::runtime_error("Decoding failure in ReedSol: code 3");
                         }
                     }
                 }
@@ -515,11 +507,14 @@
                     if (mode == 2) return 13;
                     if (mode == 4) return 16;
                 }
+                throw std::runtime_error("Decoding failure in GetCountWidth: code 1");
+
             }
 
             int ReadBits(const std::vector<int>& bits, size_t& position, int count) {
                 int value = 0;
                 for (int i = 0; i < count; i++) {
+                    if (position + count > bits.size()) throw std::runtime_error("Decoding failure in ReadBits: code 1");
                     value = (value << 1) | bits[position];
                     position++;
                 }
@@ -649,7 +644,7 @@
                 }
                 
                 int formatInfo = (minDistFirstCopy > minDistSecondCopy) ? valSecond : valFirst;
-                
+                std::cerr << "v=" << version << " ecl=" << errorCorrectionLvl << " mask=" << mask << "\n";
                 int ecl = formatInfo >> 3;          // error correcting level
                 int mn = (formatInfo & 7);          // mask number
                 
@@ -769,7 +764,12 @@
 
         // Decoding 
         Decoder decoder(v, qrcode);
-        decoder.Decode();
+        try {
+            decoder.Decode();
+        } catch (const std::exception& e) {
+            std::cout << "Decode failed: " << e.what() << "\n";
+            return 1;
+        }
         // decoder.PrintFormatInfoTable();
 
         return 0;
