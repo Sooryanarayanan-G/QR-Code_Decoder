@@ -500,21 +500,81 @@ class Decoder {
         }
 
         int GetCountWidth(int mode) {
-            
+            if (version >= 1 && version <= 9) {
+                if (mode == 1) return 10;  
+                if (mode == 2) return 9;   
+                if (mode == 4) return 8;
+            }
+            else if (version >= 10 && version <= 26) {
+                if (mode == 1) return 12;
+                if (mode == 2) return 11;
+                if (mode == 4) return 16;
+            }
+            else if (version >= 27 && version <= 40) {
+                if (mode == 1) return 14;
+                if (mode == 2) return 13;
+                if (mode == 4) return 16;
+            }
         }
 
         int ReadBits(const std::vector<int>& bits, size_t& position, int count) {
-
+            int value = 0;
+            for (int i = 0; i < count; i++) {
+                value = (value << 1) | bits[position];
+                position++;
+            }
+            return value;
         }
 
         std::string DecodeNumeric(const std::vector<int>& bits, size_t& position, int count) {
+            std::string output;
+            while (count >= 3) {
+                int value = ReadBits(bits, position, 10);
+                std::string digits = std::to_string(value);
+                output += std::string(3 - digits.length(), '0') + digits;
+                count -= 3;
+            }
 
+            if (count == 2) {
+                int value = ReadBits(bits, position, 7);
+                std::string digits = std::to_string(value);
+                output += std::string(2 - digits.length(), '0') + digits;
+            }
+            else if (count == 1) {
+                int value = ReadBits(bits, position, 4);
+                output += std::to_string(value);
+            }
+            return output;
         }
+
         std::string DecodeAlphanumeric(const std::vector<int>& bits, size_t& position, int count) {
+            const std::string characterSet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
+            std::string output;
+            while (count >= 2) {
+                int value = ReadBits(bits, position, 11);
+                int a = value / 45;
+                int b = value % 45;
+                output += characterSet[a];
+                output += characterSet[b];
+                count -= 2;
+            }
 
+            if (count == 1) {
+                int value = ReadBits(bits, position, 6);
+                output += characterSet[value];
+            }
+
+            return output;
         }
-        std::string DecodeByte(const std::vector<int>& bits, size_t& position, int count) {
 
+        std::string DecodeByte(const std::vector<int>& bits, size_t& position, int count) {
+            std::string output;
+            for (int i = 0; i < count; i++) {
+                int value = ReadBits(bits, position, 8);
+                output += static_cast<char>(value);
+            }
+
+            return output;
         }
 
         std::string ParsePayload(const datacodeword& dataCodeWord) {
@@ -547,7 +607,7 @@ class Decoder {
             while (bits.size() - position >= 4) {
                 int mode = ReadBits(bits, position, 4);
                 if (mode == 0) break;
-                int countWidth = GetCountWidth(mode, version);
+                int countWidth = GetCountWidth(mode);
                 int count = ReadBits(bits, position, countWidth);
                 if (mode == 1) message += DecodeNumeric(bits, position, count);
                 else if (mode == 2) message += DecodeAlphanumeric(bits, position, count);
