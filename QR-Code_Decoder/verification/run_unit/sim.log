@@ -1,0 +1,5 @@
+unit gmul   : PASS  (65536 operand pairs, 0 wrong)
+unit mask   : PASS  (250632 positions, 0 wrong)
+unit isFunc : PASS  (477320 modules, 0 wrong)
+unit fmtPos : PASS  (1200 positions, 0 wrong)
+SUMMARY: 4 passed, 0 failed, max latency 0 cycles

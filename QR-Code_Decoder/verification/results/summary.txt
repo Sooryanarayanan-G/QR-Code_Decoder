@@ -1,0 +1,6 @@
+contract  : C5 ok (RDY_start, RDY_getByte, RDY_mem_req are real conditions); C4 request range checked by TbReg in every stage
+unit      : 4 unit tests (gmul 65536 pairs, masks, 477320 function-map modules, 1200 format positions)
+required  : 1531 symbols (coverage: results/coverage.txt)
+format    : 1024 format-information values (step 32; 32768 = all 2^15)
+corpus    : 214 symbols (every 12th file)
+sample    : handout TbSample ok (decoded in 542 cycles)

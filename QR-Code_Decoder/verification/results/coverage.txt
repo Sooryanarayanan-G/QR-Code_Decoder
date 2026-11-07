@@ -1,0 +1,125 @@
+1531 symbols in the required suite
+
+version
+                             1: 121
+                            10: 74
+                            11: 25
+                            12: 25
+                            13: 24
+                            14: 24
+                            15: 48
+                            16: 25
+                            17: 25
+                            18: 25
+                            19: 24
+                             2: 59
+                            20: 42
+                            21: 24
+                            22: 25
+                            23: 24
+                            24: 27
+                            25: 24
+                            26: 53
+                            27: 73
+                            28: 26
+                            29: 24
+                             3: 38
+                            30: 36
+                            31: 24
+                            32: 25
+                            33: 29
+                            34: 24
+                            35: 24
+                            36: 25
+                            37: 24
+                            38: 24
+                            39: 24
+                             4: 29
+                            40: 115
+                             5: 49
+                             6: 43
+                             7: 53
+                             8: 28
+                             9: 55
+
+level
+                             H: 294
+                             L: 410
+                             M: 366
+                             Q: 440
+
+mask
+                             0: 172
+                             1: 200
+                             2: 184
+                             3: 194
+                             4: 196
+                             5: 193
+                             6: 177
+                             7: 194
+
+mode
+                             A: 561
+                             B: 682
+                             N: 498
+
+damaged bytes per block (decoders must correct)
+                             0: 778
+                            10: 20
+                            11: 26
+                            12: 44
+                            13: 42
+                            14: 100
+                            15: 198
+                             3: 4
+                             5: 6
+                             6: 4
+                             7: 4
+                             8: 8
+                             9: 24
+
+outcome
+                 expect decode: 1258
+                   expect fail: 273
+
+group
+                         combo: 160
+                    damage-any: 160
+                  damage-check: 160
+                   damage-data: 80
+                         empty: 24
+                   fail-format: 48
+                  fail-payload: 20
+                     fail-size: 27
+                  fail-toomany: 160
+                        format: 128
+                    format-tie: 36
+                          full: 160
+                   func-damage: 80
+                          mask: 64
+                        mode-A: 48
+                        mode-B: 60
+                        mode-N: 54
+                         multi: 62
+
+multi-segment
+                             2: 89
+                             3: 85
+                             4: 85
+
+empty message
+                           yes: 112
+
+format errors in copy A
+                             0: 32
+                             1: 44
+                             2: 44
+                             3: 44
+                             4: 48
+
+format errors in copy B
+                             0: 32
+                             1: 44
+                             2: 44
+                             3: 44
+                             4: 48

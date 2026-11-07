@@ -1,0 +1,442 @@
+Warning: file 'tests.hex' for memory 'mem' has a gap at addresses 247808 to 268287.
+Warning: file 'tests.hex' for memory 'memB' has a gap at addresses 247808 to 268287.
+Warning: file 'tests.hex' for memory 'memE' has a gap at addresses 247808 to 268287.
+Warning: file 'tests.hex' for memory 'memH2' has a gap at addresses 247808 to 268287.
+Warning: RegFile 'top.mem' -- Read address is out of bounds: 0x55803
+test 0: PASS  (1657 cycles)
+test 1: PASS  (3779 cycles)
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe80
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe81
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe82
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe83
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe84
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe85
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe86
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe87
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe88
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe89
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe90
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe91
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe92
+test 2: PASS  (38010 cycles)
+test 3: PASS  (6852 cycles)
+test 4: PASS  (3323 cycles)
+test 5: PASS  (6943 cycles)
+test 6: PASS  (18348 cycles)
+test 7: PASS  (753 cycles)
+test 8: PASS  (7120 cycles)
+test 9: PASS  (19733 cycles)
+test 10: PASS  (3301 cycles)
+test 11: PASS  (18939 cycles)
+test 12: PASS  (7127 cycles)
+test 13: PASS  (7003 cycles)
+test 14: PASS  (1611 cycles)
+test 15: PASS  (743 cycles)
+test 16: PASS  (18955 cycles)
+test 17: PASS  (7005 cycles)
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe80
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe81
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe82
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe83
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe84
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe85
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe86
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe87
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe88
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe89
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe90
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe91
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe92
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe93
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe94
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe95
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe96
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe97
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe98
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe99
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea0
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea1
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea2
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea3
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea4
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea5
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea6
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea7
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea8
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea9
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeaa
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeab
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeac
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xead
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeae
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeaf
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb0
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb1
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb2
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb3
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb4
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb5
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb6
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb7
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb8
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb9
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeba
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xebb
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xebc
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xebd
+test 18: PASS  (36833 cycles)
+test 19: PASS  (1820 cycles)
+test 20: PASS  (3335 cycles)
+test 21: PASS  (6995 cycles)
+test 22: PASS  (26466 cycles)
+test 23: PASS  (17378 cycles)
+test 24: PASS  (7286 cycles)
+test 25: PASS  (25786 cycles)
+test 26: PASS  (521 cycles)
+test 27: PASS  (518 cycles)
+test 28: PASS  (515 cycles)
+test 29: PASS  (511 cycles)
+test 30: PASS  (727 cycles)
+test 31: PASS  (721 cycles)
+test 32: PASS  (715 cycles)
+test 33: PASS  (709 cycles)
+test 34: PASS  (2384 cycles)
+test 35: PASS  (2356 cycles)
+test 36: PASS  (2324 cycles)
+test 37: PASS  (2300 cycles)
+test 38: PASS  (3868 cycles)
+test 39: PASS  (3812 cycles)
+test 40: PASS  (3756 cycles)
+test 41: PASS  (3724 cycles)
+test 42: PASS  (18864 cycles)
+test 43: PASS  (18550 cycles)
+test 44: PASS  (18248 cycles)
+test 45: PASS  (18080 cycles)
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe80
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe81
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe82
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe83
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe84
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe85
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe86
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe87
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe88
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe89
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe90
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe91
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe92
+test 46: PASS  (37912 cycles)
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe80
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe81
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe82
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe83
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe84
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe85
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe86
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe87
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe88
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe89
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe90
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe91
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe92
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe93
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe94
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe95
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe96
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe97
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe98
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe99
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea0
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea1
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea2
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea3
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea4
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea5
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea6
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea7
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea8
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea9
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeaa
+test 47: PASS  (37338 cycles)
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe80
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe81
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe82
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe83
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe84
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe85
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe86
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe87
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe88
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe89
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe90
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe91
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe92
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe93
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe94
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe95
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe96
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe97
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe98
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe99
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea0
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea1
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea2
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea3
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea4
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea5
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea6
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea7
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea8
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea9
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeaa
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeab
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeac
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xead
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeae
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeaf
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb0
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb1
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb2
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb3
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb4
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb5
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb6
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb7
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb8
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb9
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeba
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xebb
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xebc
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xebd
+test 48: PASS  (36708 cycles)
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe7f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe80
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe81
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe82
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe83
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe84
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe85
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe86
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe87
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe88
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe89
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe8f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe90
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe91
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe92
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe93
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe94
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe95
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe96
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe97
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe98
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe99
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9a
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9b
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9c
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9d
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9e
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xe9f
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea0
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea1
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea2
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea3
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea4
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea5
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea6
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea7
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea8
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xea9
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeaa
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeab
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeac
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xead
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeae
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeaf
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb0
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb1
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb2
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb3
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb4
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb5
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb6
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb7
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb8
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeb9
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeba
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xebb
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xebc
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xebd
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xebe
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xebf
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xec0
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xec1
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xec2
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xec3
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xec4
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xec5
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xec6
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xec7
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xec8
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xec9
+Warning: RegFile 'top.dut.cw' -- Read address is out of bounds: 0xeca
+test 49: PASS  (36344 cycles)
+test 50: PASS  (524 cycles)
+test 51: PASS  (4986 cycles)
+test 52: PASS  (3829 cycles)
+test 53: PASS  (3748 cycles)
+test 54: PASS  (1324 cycles)
+test 55: PASS  (22645 cycles)
+test 56: PASS  (21941 cycles)
+test 57: PASS  (22315 cycles)
+test 58: PASS  (3833 cycles)
+test 59: PASS  (3826 cycles)
+test 60: PASS  (21938 cycles)
+test 61: PASS  (22642 cycles)
+test 62: PASS  (3767 cycles)
+test 63: PASS  (1256 cycles)
+test 64: PASS  (21855 cycles)
+test 65: PASS  (3737 cycles)
+test 66: PASS  (530 cycles)
+test 67: PASS  (3891 cycles)
+test 68: PASS  (3858 cycles)
+test 69: PASS  (634 cycles)
+test 70: PASS  (3763 cycles)
+test 71: PASS  (1278 cycles)
+test 72: PASS  (1284 cycles)
+test 73: PASS  (22341 cycles)
+test 74: PASS  (1289 cycles)
+test 75: PASS  (21938 cycles)
+test 76: PASS  (534 cycles)
+test 77: PASS  (597 cycles)
+test 78: PASS  (582 cycles)
+test 79: PASS  (624 cycles)
+test 80: PASS  (806 cycles)
+test 81: PASS  (884 cycles)
+test 82: PASS  (989 cycles)
+test 83: PASS  (1121 cycles)
+test 84: PASS  (1031 cycles)
+test 85: PASS  (1338 cycles)
+test 86: PASS  (1110 cycles)
+test 87: PASS  (1183 cycles)
+test 88: PASS  (1519 cycles)
+test 89: PASS  (1713 cycles)
+test 90: PASS  (2011 cycles)
+test 91: PASS  (1517 cycles)
+test 92: PASS  (1986 cycles)
+test 93: PASS  (1808 cycles)
+test 94: PASS  (2203 cycles)
+test 95: PASS  (2718 cycles)
+test 96: PASS  (2040 cycles)
+test 97: PASS  (2549 cycles)
+test 98: PASS  (2872 cycles)
+test 99: PASS  (4201 cycles)
+test 100: PASS  (2440 cycles)
+test 101: PASS  (2664 cycles)
+test 102: PASS  (3590 cycles)
+test 103: PASS  (3369 cycles)
+test 104: PASS  (3591 cycles)
+test 105: PASS  (4027 cycles)
+test 106: PASS  (3465 cycles)
+test 107: PASS  (3720 cycles)
+test 108: PASS  (3532 cycles)
+test 109: PASS  (3655 cycles)
+test 110: PASS  (5243 cycles)
+test 111: PASS  (4733 cycles)
+test 112: PASS  (3593 cycles)
+test 113: PASS  (5281 cycles)
+test 114: PASS  (5696 cycles)
+test 115: PASS  (6700 cycles)
+test 116: PASS  (4126 cycles)
+test 117: PASS  (5753 cycles)
+test 118: PASS  (6754 cycles)
+test 119: PASS  (7265 cycles)
+SUMMARY: 120 passed, 0 failed, max latency 38010 cycles
